@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sethu Vishal - Software Developer. data integration, and systems programming." />
+  <title>Sethu Vishal - Software Developer</title>
+
+  <!-- Tailwind CSS via CDN for a single-file portfolio. For production, install Tailwind locally. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            ink: '#17211f',
+            paper: '#f4f1e9',
+            muted: '#66716b',
+            accent: '#b7f36b',
+            line: '#d8d5ca'
+          },
+          boxShadow: {
+            soft: '0 18px 50px rgba(23, 33, 31, .08)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: 'DM Sans', sans-serif; background: #f4f1e9; color: #17211f; }
+    .display { font-family: 'Manrope', sans-serif; letter-spacing: -.055em; }
+    .mono { font-family: 'DM Mono', monospace; }
+    .grid-paper {
+      background-image: linear-gradient(rgba(23,33,31,.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(23,33,31,.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .sketch { filter: url(#roughen); }
+    .hand-border { border: 1.5px solid #b8b7aa; border-radius: 17px 14px 19px 13px; }
+    .pill { border: 1px solid #d3d0c5; border-radius: 999px; padding: .38rem .72rem; }
+    .section-kicker { font: 11px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #77817a; }
+    .arrow-link { text-decoration: underline; text-decoration-color: #a7d85d; text-underline-offset: 5px; }
+    .diagram-label { font: 11px 'DM Mono', monospace; fill: #43514a; }
+    .diagram-title { font: 600 13px 'DM Sans', sans-serif; fill: #17211f; }
+    .diagram-small { font: 10px 'DM Sans', sans-serif; fill: #66716b; }
+    .node { fill: #fbfaf6; stroke: #59665d; stroke-width: 1.5; }
+    .node-green { fill: #e9f5d9; stroke: #64834a; stroke-width: 1.5; }
+    .node-dark { fill: #26352f; stroke: #26352f; stroke-width: 1.5; }
+    .connector { fill: none; stroke: #65736a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 5 5; }
+    .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #91c94d; display: inline-block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { animation: rise .7s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- SVG filter used to give diagram strokes a lightly hand-drawn quality. -->
+  <svg width="0" height="0" aria-hidden="true" class="absolute">
+    <filter id="roughen">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="min-h-screen overflow-hidden">
+    <!-- Navigation -->
+    <header class="max-w-7xl mx-auto px-5 sm:px-8 pt-6">
+      <nav class="flex items-center justify-between border-b border-line pb-5" aria-label="Main navigation">
+        <a href="#top" class="font-extrabold tracking-tight text-xl display">sethu vishal<span class="text-[#83b84b]">.</span></a>
+        <div class="hidden sm:flex items-center gap-8 text-sm text-[#536059]">
+          <a class="hover:text-ink transition" href="#work">Work</a>
+          <a class="hover:text-ink transition" href="#projects">Fun project</a>
+          <a class="hover:text-ink transition" href="#about">About</a>
+        </div>
+        <a href="mailto:YOUR_EMAIL@example.com" class="text-sm font-semibold border border-ink rounded-full px-4 py-2 hover:bg-ink hover:text-paper transition">Get in touch ↗</a>
+      </nav>
+    </header>
+
+    <main id="top" class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- Hero -->
+      <section class="grid lg:grid-cols-[1.2fr_.8fr] gap-12 lg:gap-20 items-end pt-20 sm:pt-28 pb-20 sm:pb-28">
+        <div class="reveal">
+          <div class="flex items-center gap-2 section-kicker mb-7"><span class="tag-dot"></span> Backend software developer · India</div>
+          <h1 class="display text-[clamp(3.4rem,8vw,7.3rem)] leading-[.96] font-extrabold max-w-4xl">
+            I build the<br><span class="text-[#718b5c]">systems</span> behind<br>the product.
+          </h1>
+          <p class="mt-8 text-lg sm:text-xl leading-relaxed text-[#5d6861] max-w-2xl">
+            I work on backend systems, databases, and data-heavy applications from production infrastructure to low-level storage experiments.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-9">
+            <a href="#work" class="bg-ink text-paper rounded-full px-6 py-3 text-sm font-semibold hover:bg-[#34443b] transition">Explore my work <span class="ml-2">↓</span></a>
+            <a href="YOUR_RESUME_URL" class="border border-[#b9b8ad] rounded-full px-6 py-3 text-sm font-semibold hover:border-ink transition">Resume ↗</a>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-10 text-xs mono text-[#68736b]">
+            <span class="pill">Python</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">Flask / Django</span><span class="pill">C</span><span class="pill">Docker</span>
+          </div>
+        </div>
+        <div class="relative hidden lg:block">
+          <div class="grid-paper hand-border p-7 rotate-[2deg] bg-[#eeece3] shadow-soft">
+            <div class="flex justify-between items-center section-kicker"><span>Engineering notes</span><span>01 / 03</span></div>
+            <svg viewBox="0 0 360 270" class="w-full mt-5 sketch" role="img" aria-label="A hand-drawn sketch of connected backend services and data stores">
+              <path d="M35 82 C75 75 105 82 135 82" class="connector"/>
+              <path d="M125 75 L136 82 L125 89" class="connector"/>
+              <path d="M225 82 C260 82 277 82 310 82" class="connector"/>
+              <path d="M300 75 L311 82 L300 89" class="connector"/>
+              <rect x="15" y="48" width="112" height="68" rx="10" class="node"/>
+              <text x="71" y="76" text-anchor="middle" class="diagram-title">Application</text>
+              <text x="71" y="94" text-anchor="middle" class="diagram-small">requests</text>
+              <rect x="137" y="48" width="88" height="68" rx="10" class="node-green"/>
+              <text x="181" y="76" text-anchor="middle" class="diagram-title">Services</text>
+              <text x="181" y="94" text-anchor="middle" class="diagram-small">business logic</text>
+              <rect x="238" y="48" width="108" height="68" rx="10" class="node"/>
+              <text x="292" y="76" text-anchor="middle" class="diagram-title">Data layer</text>
+              <text x="292" y="94" text-anchor="middle" class="diagram-small">storage / cache</text>
+              <path d="M181 117 C181 148 95 145 95 178" class="connector dashed"/>
+              <path d="M292 117 C292 147 267 148 267 178" class="connector dashed"/>
+              <rect x="38" y="179" width="114" height="53" rx="9" class="node"/>
+              <text x="95" y="201" text-anchor="middle" class="diagram-title">Events</text>
+              <text x="95" y="216" text-anchor="middle" class="diagram-small">async work</text>
+              <rect x="210" y="179" width="114" height="53" rx="9" class="node-dark"/>
+              <text x="267" y="201" text-anchor="middle" style="font:600 13px 'DM Sans';fill:#f4f1e9">Storage</text>
+              <text x="267" y="216" text-anchor="middle" style="font:10px 'DM Sans';fill:#cbd5ce">durable data</text>
+              <text x="180" y="258" text-anchor="middle" class="diagram-label">Understand the flow. Then write the code.</text>
+            </svg>
+            <div class="border-t border-[#d5d2c7] pt-4 flex items-center justify-between text-xs mono text-[#77817a]"><span>Observe → Design → Build</span><span>✳</span></div>
+          </div>
+          <div class="absolute -right-4 -bottom-7 bg-[#dff3c3] rounded-full px-4 py-2 text-xs mono rotate-[-7deg] shadow">Curious about systems</div>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work" class="py-16 sm:py-20 border-t border-line">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
+          <div><p class="section-kicker mb-3">01 / Professional experience</p><h2 class="display text-4xl sm:text-5xl font-bold">Work I've contributed to.</h2></div>
+          <p class="text-sm text-[#68736b] max-w-sm leading-relaxed">Selected engineering work from production products. The diagrams are simplified conceptual views; proprietary implementation details are intentionally omitted.</p>
+        </div>
+
+        <!-- AUTHX CASE STUDY -->
+        <article class="bg-[#fbfaf6] hand-border shadow-soft overflow-hidden mb-9">
+          <div class="p-6 sm:p-9 lg:p-11">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="section-kicker">Case study 01</span><span class="w-1 h-1 rounded-full bg-[#a9b0a7]"></span><span class="text-xs mono text-[#78837b]">MIDPATH · BACKEND ENGINEERING</span>
+            </div>
+            <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14">
+              <div>
+                <h3 class="display text-3xl sm:text-4xl font-bold leading-tight">Authx - scaling authentication infrastructure</h3>
+                <p class="mt-5 text-[#5e6962] leading-relaxed">Worked on separating authentication responsibilities from a larger application environment and improving the way user and company data was served.</p>
+                <div class="mt-7">
+                  <p class="section-kicker mb-3">My contributions</p>
+                  <ul class="space-y-3 text-sm text-[#435048]">
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Took ownership of moving authentication responsibilities into a separate service and database.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Worked on PostgreSQL read replicas to improve read scalability.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Added caching for frequently accessed user and company information.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Contributed to reducing database pressure as application traffic grew.</span></li>
+                  </ul>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-2 text-xs mono"><span class="pill">Python</span><span class="pill">PostgreSQL</span><span class="pill">Redis</span><span class="pill">Service decomposition</span></div>
+              </div>
+
+              <!-- Authx sketch diagram -->
+              <div class="grid-paper hand-border p-4 sm:p-6 self-start">
+                <div class="flex justify-between gap-3 items-center mb-3"><span class="section-kicker">Simplified architecture sketch</span><span class="text-[10px] mono text-[#8b938b]">AUTH FLOW</span></div>
+                <svg viewBox="0 0 620 390" class="w-full sketch" role="img" aria-label="Conceptual Authx architecture: application services call Authx, which uses Redis cache and PostgreSQL primary and read replicas">
+                  <defs><marker id="arrA" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#65736a" stroke-width="1.2"/></marker></defs>
+                  <!-- app tier -->
+                  <rect x="18" y="130" width="145" height="92" rx="12" class="node"/>
+                  <text x="90" y="160" text-anchor="middle" class="diagram-title">Application</text>
+                  <text x="90" y="179" text-anchor="middle" class="diagram-small">instances</text>
+                  <text x="90" y="199" text-anchor="middle" class="diagram-small">web / API requests</text>
+                  <!-- authx -->
+                  <rect x="235" y="130" width="150" height="92" rx="12" class="node-green"/>
+                  <text x="310" y="160" text-anchor="middle" class="diagram-title">Authx service</text>
+                  <text x="310" y="179" text-anchor="middle" class="diagram-small">authentication</text>
+                  <text x="310" y="199" text-anchor="middle" class="diagram-small">user / company data</text>
+                  <path d="M164 176 C190 176 205 176 233 176" class="connector" marker-end="url(#arrA)"/>
+                  <text x="198" y="162" text-anchor="middle" class="diagram-small">API</text>
+                  <!-- cache -->
+                  <rect x="450" y="34" width="145" height="76" rx="12" class="node"/>
+                  <text x="522" y="63" text-anchor="middle" class="diagram-title">Redis cache</text>
+                  <text x="522" y="82" text-anchor="middle" class="diagram-small">hot user / company data</text>
+                  <path d="M385 151 C430 151 410 73 448 73" class="connector" marker-end="url(#arrA)"/>
+                  <path d="M448 94 C420 94 430 194 386 194" class="connector dashed" marker-end="url(#arrA)"/>
+                  <text x="430" y="125" text-anchor="middle" class="diagram-small">cache access</text>
+                  <!-- database -->
+                  <rect x="450" y="247" width="145" height="72" rx="12" class="node-dark"/>
+                  <text x="522" y="275" text-anchor="middle" style="font:600 13px 'DM Sans';fill:#f4f1e9">PostgreSQL</text>
+                  <text x="522" y="294" text-anchor="middle" style="font:10px 'DM Sans';fill:#cbd5ce">primary / writes</text>
+                  <path d="M385 203 C425 203 412 283 448 283" class="connector" marker-end="url(#arrA)"/>
+                  <text x="420" y="235" text-anchor="middle" class="diagram-small">write path</text>
+                  <!-- replicas -->
+                  <path d="M522 320 L522 345 L310 345 L310 321" class="connector dashed" marker-end="url(#arrA)"/>
+                  <rect x="235" y="263" width="150" height="58" rx="10" class="node"/>
+                  <text x="310" y="286" text-anchor="middle" class="diagram-title">Read replicas</text>
+                  <text x="310" y="303" text-anchor="middle" class="diagram-small">read scaling</text>
+                  <path d="M385 283 L448 283" class="connector dashed" marker-end="url(#arrA)"/>
+                  <text x="416" y="270" text-anchor="middle" class="diagram-small">replication</text>
+                  <text x="310" y="374" text-anchor="middle" class="diagram-label">Conceptual view - not an exact production topology</text>
+                </svg>
+                <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[10px] mono text-[#78837b]">
+                  <span class="flex items-center gap-2"><i class="w-3 h-3 rounded bg-[#e9f5d9] border border-[#64834a]"></i>Service</span>
+                  <span class="flex items-center gap-2"><i class="w-3 h-3 rounded bg-[#fbfaf6] border border-[#59665d]"></i>Cache / read layer</span>
+                  <span class="flex items-center gap-2"><i class="w-3 h-3 rounded bg-[#26352f]"></i>Primary database</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-9 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-sm text-[#657169]">Engineering themes: service boundaries · caching · database read scalability</p>
+              <span class="text-xs mono text-[#8a938b]">Professional work · details generalized</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAYMENTS CASE STUDY -->
+        <article class="bg-[#fbfaf6] hand-border shadow-soft overflow-hidden mb-9">
+          <div class="p-6 sm:p-9 lg:p-11">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="section-kicker">Case study 02</span><span class="w-1 h-1 rounded-full bg-[#a9b0a7]"></span><span class="text-xs mono text-[#78837b]">PAYMENTS · BACKEND ENGINEERING</span>
+            </div>
+            <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14">
+              <div>
+                <h3 class="display text-3xl sm:text-4xl font-bold leading-tight">Razorpay payments - webhooks with a safety net</h3>
+                <p class="mt-5 text-[#5e6962] leading-relaxed">Worked on payment processing where webhooks are the primary path and scheduled reconciliation recovers payments that remain unresolved.</p>
+                <div class="mt-7">
+                  <p class="section-kicker mb-3">My contributions</p>
+                  <ul class="space-y-3 text-sm text-[#435048]">
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Built webhook processing that verifies Razorpay signatures and stores each event in PostgreSQL before returning HTTP 200.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Processed pending events in Django RQ workers to update payment status and trigger operations such as service assignment.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Added scheduled reconciliation that checks unresolved payments against the Razorpay API, with exponential backoff.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Used partial indexes, batch processing and SKIP LOCKED to keep workers efficient and avoid picking up the same job.</span></li>
+                    <li class="flex gap-3"><span class="text-[#83ad4e]">↳</span><span>Made processing idempotent to prevent duplicate payment handling and service assignments.</span></li>
+                  </ul>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-2 text-xs mono"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">Django RQ</span><span class="pill">PostgreSQL</span><span class="pill">Razorpay</span></div>
+              </div>
+
+              <!-- Payments sketch diagram -->
+              <div class="grid-paper hand-border p-4 sm:p-6 self-start">
+                <div class="flex justify-between gap-3 items-center mb-3"><span class="section-kicker">Simplified architecture sketch</span><span class="text-[10px] mono text-[#8b938b]">PAYMENT FLOW</span></div>
+                <svg viewBox="0 0 620 390" class="w-full sketch" role="img" aria-label="Conceptual payment flow: Razorpay webhooks are verified, stored and processed by a worker; a scheduled worker reconciles unresolved payments with the Razorpay API">
+<defs><marker id="arrP" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#65736a" stroke-width="1.2"/></marker></defs>
+<text x="10" y="22" text-anchor="start" class="diagram-small">WEBHOOK PATH · PRIMARY</text>
+<rect x="10" y="36" width="120" height="70" rx="12" class="node"/>
+<text x="70" y="66" text-anchor="middle" class="diagram-title">Razorpay</text>
+<text x="70" y="85" text-anchor="middle" class="diagram-small">checkout payment</text>
+<rect x="170" y="36" width="120" height="70" rx="12" class="node-green"/>
+<text x="230" y="66" text-anchor="middle" class="diagram-title">Webhook API</text>
+<text x="230" y="85" text-anchor="middle" class="diagram-small">verify signature</text>
+<rect x="330" y="36" width="120" height="70" rx="12" class="node-dark"/>
+<text x="390" y="66" text-anchor="middle" style="font:600 13px 'DM Sans';fill:#f4f1e9">Event store</text>
+<text x="390" y="85" text-anchor="middle" style="font:10px 'DM Sans';fill:#cbd5ce">webhook events</text>
+<rect x="490" y="36" width="120" height="70" rx="12" class="node-green"/>
+<text x="550" y="66" text-anchor="middle" class="diagram-title">RQ worker</text>
+<text x="550" y="85" text-anchor="middle" class="diagram-small">pending events</text>
+<path d="M131 71 L168 71" class="connector" marker-end="url(#arrP)"/>
+<path d="M291 71 L328 71" class="connector" marker-end="url(#arrP)"/>
+<path d="M451 71 L488 71" class="connector" marker-end="url(#arrP)"/>
+<text x="230" y="124" text-anchor="middle" class="diagram-small">200 OK after event is stored</text>
+<rect x="330" y="165" width="120" height="70" rx="12" class="node-dark"/>
+<text x="390" y="195" text-anchor="middle" style="font:600 13px 'DM Sans';fill:#f4f1e9">Payments</text>
+<text x="390" y="214" text-anchor="middle" style="font:10px 'DM Sans';fill:#cbd5ce">status · records</text>
+<rect x="490" y="165" width="120" height="70" rx="12" class="node"/>
+<text x="550" y="195" text-anchor="middle" class="diagram-title">Business ops</text>
+<text x="550" y="214" text-anchor="middle" class="diagram-small">service assignment</text>
+<path d="M520 107 C520 140 420 128 405 163" class="connector" marker-end="url(#arrP)"/>
+<path d="M565 107 L565 163" class="connector" marker-end="url(#arrP)"/>
+<text x="463" y="126" text-anchor="middle" class="diagram-small">update</text>
+<text x="572" y="140" text-anchor="start" class="diagram-small">trigger</text>
+<text x="10" y="262" text-anchor="start" class="diagram-small">RECONCILIATION · RECOVERY</text>
+<rect x="10" y="278" width="120" height="70" rx="12" class="node"/>
+<text x="70" y="308" text-anchor="middle" class="diagram-title">Razorpay API</text>
+<text x="70" y="327" text-anchor="middle" class="diagram-small">actual status</text>
+<rect x="170" y="278" width="120" height="70" rx="12" class="node-green"/>
+<text x="230" y="308" text-anchor="middle" class="diagram-title">Scheduled worker</text>
+<text x="230" y="327" text-anchor="middle" class="diagram-small">runs periodically</text>
+<rect x="330" y="278" width="120" height="70" rx="12" class="node-dark"/>
+<text x="390" y="308" text-anchor="middle" style="font:600 13px 'DM Sans';fill:#f4f1e9">Recon jobs</text>
+<text x="390" y="327" text-anchor="middle" style="font:10px 'DM Sans';fill:#cbd5ce">unresolved · due</text>
+<path d="M328 313 L292 313" class="connector" marker-end="url(#arrP)"/>
+<path d="M168 313 L132 313" class="connector" marker-end="url(#arrP)"/>
+<text x="150" y="299" text-anchor="middle" class="diagram-small">check</text>
+<path d="M230 277 C230 215 270 200 328 200" class="connector" marker-end="url(#arrP)"/>
+<text x="240" y="215" text-anchor="end" class="diagram-small">update if needed</text>
+<path d="M230 349 C230 378 390 378 390 350" class="connector dashed" marker-end="url(#arrP)"/>
+<text x="404" y="370" text-anchor="start" class="diagram-small">reschedule · exponential backoff</text>
+                </svg>
+                <div class="mt-3 rounded-xl bg-[#eef0e8] p-3 text-xs leading-relaxed text-[#68736b]">
+                  <p class="font-semibold text-[#34443b] mb-2">Database design</p>
+                  <dl class="space-y-1"><div class="flex flex-col sm:flex-row sm:justify-between gap-x-4"></div><div class="flex flex-col sm:flex-row sm:justify-between gap-x-4"><dt class="mono text-[#34443b] break-all">razorpay_webhook_events</dt><dd>Incoming webhook events</dd></div><div class="flex flex-col sm:flex-row sm:justify-between gap-x-4"><dt class="mono text-[#34443b] break-all">payment_reconciliation_jobs</dt><dd>Payments needing reconciliation</dd></div></dl>
+                </div>
+              </div>
+            </div>
+            <div class="mt-9 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-sm text-[#657169]">Engineering themes: idempotency · failure recovery · background processing</p>
+              <span class="text-xs mono text-[#8a938b]">Professional work · details generalized</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Fun project -->
+      <section id="projects" class="py-16 sm:py-20 border-t border-line">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
+          <div><p class="section-kicker mb-3">02 / Outside the day job</p><h2 class="display text-4xl sm:text-5xl font-bold">Fun project.</h2></div>
+          <p class="text-sm text-[#68736b] max-w-sm leading-relaxed">A personal experiment in understanding how data structures and storage systems work beneath the abstractions.</p>
+        </div>
+
+        <article class="bg-[#e9efdf] hand-border p-6 sm:p-9 lg:p-11 overflow-hidden">
+          <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14 items-center">
+            <div>
+              <div class="flex items-center gap-3 mb-5"><span class="section-kicker">Personal project</span><span class="text-[10px] mono bg-[#d8e8c7] rounded-full px-3 py-1 text-[#53664a]">LEARNING PROJECT</span></div>
+              <h3 class="display text-4xl sm:text-5xl font-bold leading-tight">A data store,<br>built in C.</h3>
+              <p class="mt-5 text-[#58665a] leading-relaxed">I built a simple disk-backed B+ tree to learn how databases organize, persist, index, and retrieve data. The goal is to understand the mechanics rather than hide behind a database library.</p>
+              <div class="mt-7">
+                <p class="section-kicker mb-3">What's implemented</p>
+                <div class="flex flex-wrap gap-2 text-xs mono"><span class="pill bg-white/50">B+ tree</span><span class="pill bg-white/50">Disk persistence</span></div>
+              </div>
+              <div class="mt-8 flex flex-wrap gap-4 items-center">
+                <a href="https://github.com/sethuvishal/data-store" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 bg-ink text-paper rounded-full px-5 py-3 text-sm font-semibold hover:bg-[#34443b] transition">View on GitHub ↗</a>
+                <span class="text-xs mono text-[#788477]">C · Systems programming</span>
+              </div>
+            </div>
+
+            <!-- B+ tree sketch -->
+            <div class="bg-[#f7f7ef]/80 hand-border p-4 sm:p-6">
+              <div class="flex justify-between gap-3 items-center mb-4"><span class="section-kicker">Storage engine - sketch</span><span class="text-[10px] mono text-[#899185]">B+ TREE ON DISK</span></div>
+              <svg viewBox="0 0 620 360" class="w-full sketch" role="img" aria-label="Disk-backed B+ tree: a root page with separator keys points to leaf pages holding keys and values, all stored as fixed-size pages in a single file">
+                <defs><marker id="arrC" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#65736a" stroke-width="1.2"/></marker></defs>
+                <rect x="215" y="18" width="190" height="70" rx="10" class="node-green"/>
+                <text x="310" y="46" text-anchor="middle" class="diagram-title">Root page</text>
+                <text x="310" y="68" text-anchor="middle" class="diagram-small">separator keys:  51 | 101</text>
+                <path d="M250 89 C250 125 105 115 105 152" class="connector" marker-end="url(#arrC)"/>
+                <path d="M310 89 L310 152" class="connector" marker-end="url(#arrC)"/>
+                <path d="M370 89 C370 125 515 115 515 152" class="connector" marker-end="url(#arrC)"/>
+                <text x="130" y="114" text-anchor="middle" class="diagram-small">key &lt; 51</text>
+                <text x="500" y="114" text-anchor="middle" class="diagram-small">key ≥ 101</text>
+                <rect x="20" y="154" width="170" height="70" rx="10" class="node"/>
+                <text x="105" y="182" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <text x="105" y="204" text-anchor="middle" class="diagram-small">keys 1 – 50 + values</text>
+                <rect x="225" y="154" width="170" height="70" rx="10" class="node"/>
+                <text x="310" y="182" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <text x="310" y="204" text-anchor="middle" class="diagram-small">keys 51 – 100 + values</text>
+                <rect x="430" y="154" width="170" height="70" rx="10" class="node"/>
+                <text x="515" y="182" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <text x="515" y="204" text-anchor="middle" class="diagram-small">keys 101 … + values</text>
+                <text x="310" y="262" text-anchor="middle" class="diagram-small">SINGLE FILE ON DISK</text>
+                <rect x="20" y="275" width="120" height="48" rx="10" class="node-dark"/>
+                <text x="80" y="304" text-anchor="middle" style="font:600 12px 'DM Sans';fill:#f4f1e9">DB header</text>
+                <rect x="145" y="275" width="110" height="48" rx="10" class="node-green"/>
+                <text x="200" y="304" text-anchor="middle" class="diagram-title">Root page</text>
+                <rect x="260" y="275" width="110" height="48" rx="10" class="node"/>
+                <text x="315" y="304" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <rect x="375" y="275" width="110" height="48" rx="10" class="node"/>
+                <text x="430" y="304" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <rect x="490" y="275" width="110" height="48" rx="10" class="node"/>
+                <text x="545" y="304" text-anchor="middle" class="diagram-title">Leaf page</text>
+                <text x="310" y="350" text-anchor="middle" class="diagram-label">Conceptual view - keys shown are illustrative</text>
+              </svg>
+              <div class="mt-2 flex flex-wrap gap-4 text-[10px] mono text-[#788477]"><span>01 · Read root</span><span>02 · Follow separator keys</span><span>03 · Reach leaf</span><span>04 · Read / write page</span></div>
+            </div>
+          </div>
+          <p class="mt-8 pt-5 border-t border-[#cbd5c0] text-xs leading-relaxed text-[#71806f]">A simple learning implementation</p>
+        </article>
+      </section>
+
+      <!-- About / contact -->
+      <section id="about" class="py-16 sm:py-20 border-t border-line">
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <p class="section-kicker mb-3">03 / A little about me</p>
+            <h2 class="display text-4xl sm:text-5xl font-bold leading-tight">Interested in how things work underneath.</h2>
+          </div>
+          <div class="text-[#5e6962] leading-relaxed space-y-4">
+            <p>I'm a backend developer interested in building dependable software and understanding the systems that support it - databases, service boundaries, data flows, and infrastructure.</p>
+            <p>I enjoy taking a problem apart, understanding its constraints, and choosing a design that is practical to operate and maintain.</p>
+            <div class="pt-3 flex flex-wrap gap-3 text-sm">
+              <a class="arrow-link text-ink font-semibold" href="https://github.com/sethuvishal" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a class="arrow-link text-ink font-semibold" href="YOUR_LINKEDIN_URL" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a class="arrow-link text-ink font-semibold" href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink text-paper mt-8">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row justify-between gap-4 text-sm">
+        <span class="font-bold display">Sethu Vishal<span class="text-[#b7f36b]">.</span></span>
+        <span class="text-[#aeb9b0]">Built with curiosity.</span>
+        <a href="#top" class="text-[#d7e5d4] hover:text-white">Back to top ↑</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
